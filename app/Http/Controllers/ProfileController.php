@@ -7,6 +7,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 class ProfileController extends Controller
@@ -34,9 +35,12 @@ class ProfileController extends Controller
 
         // Avatar Upload Logic
         if ($request->hasFile('avatar')) {
-            $path = $request->file('avatar')->store('avatars', 'public');
-            // Hapus avatar lama jika ada (opsional)
-            $request->user()->avatar = $path;
+            $oldAvatar = $request->user()->avatar;
+            $request->user()->avatar = $request->file('avatar')->store('avatars', 'public');
+
+            if ($oldAvatar) {
+                Storage::disk('public')->delete($oldAvatar);
+            }
         }
 
         $request->user()->save();

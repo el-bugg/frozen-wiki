@@ -1,4 +1,4 @@
-<nav class="navbar navbar-expand-lg fixed-top navbar-dota"
+<nav class="navbar navbar-expand-lg sticky-top navbar-dota"
     style="background-color: #0b0f19; border-bottom: 1px solid rgba(255,255,255,0.1);">
     <div class="container">
         <a class="navbar-brand frozen-text text-white font-cinzel" href="{{ route('home') }}" data-text="FROZEN WIKI">

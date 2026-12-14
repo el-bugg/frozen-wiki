@@ -65,20 +65,21 @@ class User extends Authenticatable
     {
         return $this->hasMany(Like::class);
     }
+
     public function getProfileUrlAttribute()
     {
         if ($this->avatar) {
-            return asset('storage/' . $this->avatar);
+            return asset('storage/'.$this->avatar);
         }
 
-       
-        $heroId = ($this->id % 120) + 1; 
-        
-        $heroShortName = \Illuminate\Support\Facades\Cache::remember("user_hero_icon_{$this->id}", 86400, function() use ($heroId) {
-            return \App\Models\Hero::find($heroId)?->short_name ?? 'antimage';
+        $heroId = ($this->id % 120) + 1;
+
+        $heroShortName = \Illuminate\Support\Facades\Cache::remember("user_hero_icon_{$this->id}", 86400, function () use ($heroId) {
+            $codeName = \App\Models\Hero::find($heroId)?->code_name;
+
+            return $codeName ? str_replace('npc_dota_hero_', '', $codeName) : 'antimage';
         });
-        
+
         return "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/icons/{$heroShortName}.png";
     }
-
 }
